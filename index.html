@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdIntel - Create Better Ads Than Your Competitors</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Import Google Font "Inter" -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply Inter font and a smooth dark theme */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* slate-900 */
+            color: #F1F5F9; /* slate-100 */
+            overflow-x: hidden; /* Prevent horizontal scroll from bg elements */
+        }
+
+        /* Helper class for the gradient text in the hero */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Add a subtle background pattern */
+        body {
+            background-image: radial-gradient(circle at 1px 1px, #334155 1px, transparent 0);
+            background-size: 2rem 2rem;
+        }
+
+        /* Styling for form input fields */
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem; /* px-4 py-3 */
+            border-radius: 0.5rem; /* rounded-lg */
+            background-color: #ffffff;
+            color: #111827; /* gray-900 */
+            border: 1px solid #D1D5DB; /* border-gray-300 */
+            transition: all 0.3s;
+        }
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.4); /* focus:ring-4 focus:ring-blue-500/50 */
+            border-color: #3B82F6; /* focus:border-blue-500 */
+        }
+
+        /* Hide elements by default for conditional logic */
+        .conditional-field {
+            display: none;
+            transition: all 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        /* Subtle animation for the main CTA button */
+        .cta-pulse {
+            animation: pulse-light 2.5s infinite;
+        }
+        @keyframes pulse-light {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header / Navigation -->
+    <nav class="container mx-auto px-6 py-5 flex justify-between items-center sticky top-0 z-50 bg-slate-900/70 backdrop-blur-md border-b border-slate-700/50">
+        <!-- Logo -->
+        <div class="text-3xl font-extrabold text-white">
+            Ad<span class="text-blue-500">Intel</span>
+        </div>
+        
+        <!-- CTA Button -->
+        <a href="#cta-form" class="bg-blue-600 text-white px-5 py-2.5 rounded-lg font-semibold text-sm shadow-lg hover:bg-blue-700 transition-colors hidden md:inline-block">
+            Get Early Access
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="text-center pt-20 pb-24 md:pt-28 md:pb-32 px-6 relative overflow-hidden">
+        <!-- New Background Glow Effect -->
+        <div class="absolute inset-0 -z-10 overflow-hidden">
+            <div class="absolute -top-1/4 left-1/2 -translate-x-1/2 w-full max-w-4xl h-full">
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-900/50 to-purple-900/50 blur-3xl opacity-40" style="clip-path: polygon(0 0, 100% 0, 100% 75%, 0 75%)"></div>
+            </div>
+        </div>
+
+        <div class="container mx-auto z-10 relative">
+            <!-- Headline - Optimized for mobile -->
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight">
+                Create 
+                <span class="text-gradient bg-gradient-to-r from-blue-400 to-purple-500">Better Ads</span>
+                Than<br class="hidden md:inline"> Your Competitors 🚀
+            </h1>
+            
+            <!-- Subheadline -->
+            <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mt-6">
+                Instantly analyze top-performing Meta ads in your niche and generate high-performing creatives using AI insights.
+            </p>
+            
+            <!-- Main CTA - Added pulse animation -->
+            <a href="#cta-form" class="bg-blue-600 text-white px-7 py-3 md:px-8 md:py-4 rounded-lg font-bold text-lg mt-10 inline-block hover:bg-blue-700 transition-all transform hover:scale-105 shadow-2xl cta-pulse">
+                Get Early Access
+            </a>
+
+            <!-- Visual Idea: Laptop Mockup -->
+            <div class="mt-16 md:mt-20 max-w-4xl mx-auto">
+                <!-- Laptop Frame -->
+                <div class="bg-slate-800 rounded-xl shadow-2xl p-3 md:p-4 border border-slate-700">
+                    <!-- Laptop Screen -->
+                    <div class="aspect-video bg-slate-900 rounded-lg flex flex-col md:flex-row gap-4 md:gap-6 p-4 md:p-8 items-stretch justify-center">
+                        
+                        <!-- Card 1: Competitor Ad -->
+                        <div class="flex-1 bg-white rounded-lg shadow-md p-4 w-full text-left flex flex-col">
+                            <h3 class="text-sm font-bold text-gray-800 mb-2">Competitor's Ad</h3>
+                            <!-- Ad Visual Placeholder - Replaced SVG with Image -->
+                            <div class="bg-gray-200 h-28 md:h-32 rounded-md mb-3 flex items-center justify-center overflow-hidden">
+                                <img src="https://placehold.co/400x300/E0E0E0/707070?text=Boring+Generic+Ad" alt="Generic Competitor Ad" class="w-full h-full object-cover">
+                            </div>
+                            <!-- Ad Copy -->
+                            <p class="text-xs text-gray-600 leading-snug flex-grow">
+                                <strong>Generic Product</strong><br>
+                                Buy our product now. It's good. Click here to shop the sale.
+                            </p>
+                            <!-- CTA Button -->
+                            <div class="mt-3 bg-gray-700 text-white text-xs text-center font-medium py-1.5 rounded-md">
+                                Shop Now
+                            </div>
+                        </div>
+
+                        <!-- Card 2: AI Improved Ad -->
+                        <div class="flex-1 bg-white rounded-lg shadow-md p-4 w-full text-left flex flex-col border-4 border-blue-500 ring-2 ring-blue-500/50">
+                            <h3 class_container="flex justify-between items-center mb-2">
+                                <span class="text-sm font-bold text-gray-800">Your AI-Improved Ad</span>
+                                <span class="text-xs font-bold text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full">AI Suggestion</span>
+                            </h3>
+                            <!-- Ad Visual Placeholder - Replaced SVG with Image -->
+                            <div class="bg-blue-200 h-28 md:h-32 rounded-md mb-3 flex items-center justify-center overflow-hidden">
+                                <img src="https://placehold.co/400x300/A5FAFF/006D75?text=Dynamic+AI+Creative" alt="Dynamic AI-Improved Ad" class="w-full h-full object-cover">
+                            </div>
+                            <!-- Ad Copy -->
+                            <p class="text-xs text-gray-600 leading-snug flex-grow">
+                                <strong>Your Product Name</strong><br>
+                                Stop guessing. This AI-powered copy targets your customer's *exact* pain point.
+                            </p>
+                            <!-- CTA Button -->
+                            <div class="mt-3 bg-blue-600 text-white text-xs text-center font-medium py-1.5 rounded-md shadow-lg shadow-blue-500/50">
+                                Learn More
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <!-- New Mini Dashboard Below Screen -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 p-4 md:p-6 bg-slate-800 rounded-b-lg border-t border-slate-700">
+                        
+                        <!-- KPI 1: CTR -->
+                        <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
+                            <h4 class="text-xs font-semibold text-slate-400 mb-2">Predicted CTR</h4>
+                            <p class="text-xl md:text-2xl font-bold text-white flex items-center">
+                                +34%
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 text-green-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </p>
+                        </div>
+
+                        <!-- KPI 2: ROAS -->
+                        <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
+                            <h4 class="text-xs font-semibold text-slate-400 mb-2">Predicted ROAS</h4>
+                            <p class="text-xl md:text-2xl font-bold text-white">2.8x</p>
+                        </div>
+
+                        <!-- KPI 3: Mini Line Chart -->
+                        <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700 col-span-1">
+                            <h4 class="text-xs font-semibold text-slate-400 mb-2">Ad Fatigue</h4>
+                            <svg class="w-full h-10 text-blue-500" viewBox="0 0 100 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 30L15 20L30 25L45 10L60 15L75 5L90 12L100 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+
+                        <!-- KPI 4: Mini Donut Chart -->
+                        <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700 col-span-1 flex items-center justify-center">
+                            <svg class="w-12 h-12" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="18" cy="18" r="15.9155" fill="transparent" stroke="#334155" stroke-width="4"/>
+                                <circle cx="18" cy="18" r="15.9155" fill="transparent" stroke="#3B82F6" stroke-width="4" stroke-dasharray="75 25" stroke-dashoffset="25" stroke-linecap="round"/>
+                                <text x="18" y="21" font-family="Inter, sans-serif" font-size="10" fill="#FFF" text-anchor="middle" font-weight="bold">75%</text>
+                            </svg>
+                            <span class="text-xs text-slate-400 ml-2">Match</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="py-20 md:py-28 px-6 relative overflow-hidden">
+        <!-- Background Icon -->
+        <div class="absolute inset-0 flex items-center justify-center -z-10">
+            <svg class="w-3/4 h-3/4 text-slate-800/50 opacity-50" fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M49.9999 75C51.3806 75 52.5 73.8806 52.5 72.5C52.5 71.1194 51.3806 70 49.9999 70C48.6193 70 47.5 71.1194 47.5 72.5C47.5 73.8806 48.6193 75 49.9999 75Z" fill="currentColor"/>
+                <path d="M49.9999 62.5C45.2217 62.5 41.25 58.5283 41.25 53.75C41.25 49.3322 44.524 45.6923 48.7499 45.061C48.7499 45.0416 48.75 45.0223 48.75 45C48.75 41.5482 51.5482 38.75 55 38.75C58.3096 38.75 60.9999 41.3396 60.9999 44.6492C63.2207 45.334 64.75 47.2844 64.75 49.6191C64.75 52.3276 62.5776 54.5 59.8691 54.5H58.7499C58.4238 58.914 54.6074 62.5 49.9999 62.5Z" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <div class="container mx-auto max-w-3xl text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-6">
+                Your competitors know what works. Do you?
+            </h2>
+            <p class="text-lg md:text-xl text-slate-300 leading-relaxed">
+                You’re spending on ads blindly while competitors are using data-backed creatives. See what’s working for them — copy structure, visuals, CTAs — and make yours even better.
+            </p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 md:py-28 px-6">
+        <div class="container mx-auto max-w-5xl">
+            <!-- Section Header -->
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white text-center mb-16">
+                All-in-One Ad Intelligence
+            </h2>
+            
+            <!-- Features Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Feature 1: Ad Library Scraper -->
+                <div class="bg-slate-800 p-8 rounded-xl border border-slate-700 shadow-lg transition-all hover:border-blue-500/50 hover:shadow-blue-500/10 hover:-translate-y-1 hover:shadow-xl">
+                    <!-- Icon -->
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-600/20 to-blue-600/10 text-blue-300 rounded-xl flex items-center justify-center mb-5 ring-1 ring-blue-500/30">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Ad Library Scraper</h3>
+                    <p class="text-slate-300">Instantly pulls Meta ads by keyword, brand, or domain to build your competitor research library.</p>
+                </div>
+
+                <!-- Feature 2: AI Performance Insights -->
+                <div class="bg-slate-800 p-8 rounded-xl border border-slate-700 shadow-lg transition-all hover:border-blue-500/50 hover:shadow-blue-500/10 hover:-translate-y-1 hover:shadow-xl">
+                    <!-- Icon -->
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-600/20 to-blue-600/10 text-blue-300 rounded-xl flex items-center justify-center mb-5 ring-1 ring-blue-500/30">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">AI Performance Insights</h3>
+                    <p class="text-slate-300">Our AI analyzes copy, visuals, and CTAs to score ads and explain exactly why they convert.</p>
+                </div>
+
+                <!-- Feature 3: Creative Suggestions -->
+                <div class="bg-slate-800 p-8 rounded-xl border border-slate-700 shadow-lg transition-all hover:border-blue-500/50 hover:shadow-blue-500/10 hover:-translate-y-1 hover:shadow-xl">
+                    <!-- Icon -->
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-600/20 to-blue-600/10 text-blue-300 rounded-xl flex items-center justify-center mb-5 ring-1 ring-blue-500/30">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.036a3.375 3.375 0 002.456 2.455L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.624L16.5 21.75l-.398-1.126a3.375 3.375 0 00-2.456-2.456L12.75 18l1.126-.398a3.375 3.375 0 002.456-2.456L16.5 14.25l.398 1.126a3.375 3.375 0 002.456 2.456L20.25 18l-1.126.398a3.375 3.375 0 00-2.456 2.456z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Creative Suggestions</h3>
+                    <p class="text-slate-300">Automatically generate better visuals, copy variations, and headline ideas based on top performers.</p>
+                </div>
+
+                <!-- Feature 4: Ad Trend Dashboard -->
+                <div class="bg-slate-800 p-8 rounded-xl border border-slate-700 shadow-lg transition-all hover:border-blue-500/50 hover:shadow-blue-500/10 hover:-translate-y-1 hover:shadow-xl">
+                    <!-- Icon -->
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-600/20 to-blue-600/10 text-blue-300 rounded-xl flex items-center justify-center mb-5 ring-1 ring-blue-500/30">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h12M3.75 3.75h16.5M3.75 12h16.5m-16.5 4.5h16.5M12 16.5V21" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Ad Trend Dashboard</h3>
+                    <p class="text-slate-300">Track winning patterns, ad fatigue, and emerging trends by niche, product type, or ad format.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof / CTA Section -->
+    <section id="cta-form" class="py-20 md:py-28 px-6 bg-gradient-to-t from-slate-900 via-slate-900 to-blue-900/40">
+        <div class="container mx-auto max-w-xl text-center">
+            
+            <!-- Social Proof Visual -->
+            <div class="flex justify-center items-center mb-6">
+                <!-- User Avatars -->
+                <div class="flex -space-x-4">
+                    <img class="w-12 h-12 rounded-full border-2 border-slate-900 object-cover" src="https://placehold.co/100x100/A3E635/4D7C0F?text=M" alt="User 1">
+                    <img class="w-12 h-12 rounded-full border-2 border-slate-900 object-cover" src="https://placehold.co/100x100/F0ABFC/86198F?text=S" alt="User 2">
+                    <img class="w-12 h-12 rounded-full border-2 border-slate-900 object-cover" src="https://placehold.co/100x100/FCD34D/B45309?text=J" alt="User 3">
+                    <div class="w-12 h-12 rounded-full border-2 border-slate-900 bg-blue-500 flex items-center justify-center text-white font-semibold text-sm">200+</div>
+                </div>
+            </div>
+            
+            <!-- Social Proof Text -->
+            <p class="text-2xl font-medium text-slate-200 mb-8">
+                Join 200+ marketers creating smarter ads
+            </p>
+            
+            <!-- Email Capture Form -->
+            
+            <!-- This container will hold both the form and the success message -->
+            <div id="form-container" class="max-w-lg mx-auto text-left">
+                
+                <!-- This is the new "Thank You" message, hidden by default -->
+                <div id="form-success-message" class="hidden text-center bg-green-900/50 border border-green-700 rounded-lg p-10">
+                    <svg class="w-16 h-16 text-green-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <h3 class="text-2xl font-bold text-white mb-2">Thank You!</h3>
+                    <p class="text-slate-300">We've received your request and will be in touch soon.</p>
+                </div>
+
+                <!-- This is the new "Error" message, hidden by default -->
+                <div id="form-error-message" class="hidden text-center bg-red-900/50 border border-red-700 rounded-lg p-10">
+                    <h3 class="text-2xl font-bold text-white mb-2">Oops!</h3>
+                    <p class="text-slate-300">Something went wrong. Please try again later.</p>
+                </div>
+
+                <!-- This is the corrected form -->
+                <form 
+                    id="early-access-form"
+                    action="https://getform.io/f/bkkpwjmb" 
+                    method="POST"
+                    class="flex flex-col gap-4"
+                >
+                    <!-- Email Field -->
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-slate-300 mb-2">Email Address*</label>
+                        <input 
+                            type="email" 
+                            name="email"
+                            id="email"
+                            placeholder="you@company.com" 
+                            class="form-input"
+                            required
+                        >
+                    </div>
+                
+                    <!-- Contact Number Field -->
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-slate-300 mb-2">Contact Number</label>
+                        <input
+                            type="tel" 
+                            name="phone"
+                            id="phone"
+                            placeholder="+1 (555) 123-4567" 
+                            class="form-input"
+                        >
+                    </div>
+
+                    <!-- Use Case Field -->
+                    <div>
+                        <label for="use_case" class="block text-sm font-medium text-slate-300 mb-2">Primary Use Case*</label>
+                        <select 
+                            name="use_case" 
+                            id="use_case" 
+                            class="form-input appearance-none" 
+                            required
+                        >
+                            <option value="" disabled selected>Select an option...</option>
+                            <option value="personal">Personal Use</option>
+                            <option value="work">Work / Company</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Conditional: Company Name -->
+                    <div id="company_field" class="conditional-field">
+                        <label for="company_name" class="block text-sm font-medium text-slate-300 mb-2">Company Name*</Llabel>
+                        <input 
+                            type="text" 
+                            name="company_name"
+                            id="company_name"
+                            placeholder="Your Company Inc." 
+                            class="form-input"
+                        >
+                    </div>
+
+                    <!-- Conditional: Other Specify -->
+                    <div id="other_field" class="conditional-field">
+                        <label for="other_specify" class="block text-sm font-medium text-slate-300 mb-2">Please Specify*</label>
+                        <input 
+                            type="text" 
+                            name="other_specify"
+                            id="other_specify"
+                            placeholder="e.g., Agency, Freelancer" 
+                            class="form-input"
+                        >
+                    </div>
+                        
+                    <!-- Submit Button -->
+                    <button 
+                        id="submit-button"
+                        type="submit" 
+                        class="bg-blue-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-700 transition-all transform hover:scale-105 shadow-lg whitespace-nowrap mt-4"
+                    >
+                        Get Early Access
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Spam disclaimer -->
+            <p class="text-sm text-slate-400 mt-5">No spam. We protect your data.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-10 border-t border-slate-700/50">
+        <p class="text-slate-500">&copy; 2025 AdIntel. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Conditional Form Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const useCaseSelect = document.getElementById('use_case');
+            const companyField = document.getElementById('company_field');
+            const otherField = document.getElementById('other_field');
+            const companyInput = document.getElementById('company_name');
+            const otherInput = document.getElementById('other_specify');
+
+            // Function to show/hide fields
+            function toggleFields() {
+                const selectedValue = useCaseSelect.value;
+
+                // Reset all
+                hideField(companyField, companyInput);
+                hideField(otherField, otherInput);
+
+                // Show specific field
+                if (selectedValue === 'work') {
+                    showField(companyField, companyInput);
+                } else if (selectedValue === 'other') {
+                    showField(otherField, otherInput);
+                }
+            }
+
+            function showField(wrapper, input) {
+                wrapper.style.display = 'block';
+                // Use setTimeout to allow the display property to apply before transitioning
+                setTimeout(() => {
+                    wrapper.style.maxHeight = '100px'; // Set to a value larger than the content
+                    wrapper.style.opacity = '1';
+                }, 10);
+                input.setAttribute('required', 'required');
+            }
+
+            function hideField(wrapper, input) {
+                wrapper.style.maxHeight = '0';
+                wrapper.style.opacity = '0';
+                // Wait for transition to finish before setting display: none
+                setTimeout(() => {
+                    if (wrapper.style.opacity === '0') { // Check if it's still supposed to be hidden
+                        wrapper.style.display = 'none';
+                    }
+                }, 300); // Match transition duration
+                input.removeAttribute('required');
+            }
+
+            // Add event listener
+            useCaseSelect.addEventListener('change', toggleFields);
+
+
+            // --- New Form Submission Logic ---
+            const form = document.getElementById('early-access-form');
+            const formContainer = document.getElementById('form-container');
+            const successMessage = document.getElementById('form-success-message');
+            const errorMessage = document.getElementById('form-error-message');
+            const submitButton = document.getElementById('submit-button');
+
+            form.addEventListener('submit', function(event) {
+                event.preventDefault(); // Stop the default HTML form submission
+
+                const formData = new FormData(form);
+                const action = form.getAttribute('action');
+
+                // Disable button and show "Submitting..."
+                submitButton.disabled = true;
+                submitButton.textContent = 'Submitting...';
+
+                fetch(action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        // Success! Hide form, show success message
+                        form.style.display = 'none';
+                        successMessage.style.display = 'block';
+                    } else {
+                        // Error
+                        throw new Error('Form submission failed');
+                    }
+                })
+                .catch(error => {
+                    // Show error message and re-enable button
+                    form.style.display = 'none'; // Hide form to show error
+                    errorMessage.style.display = 'block';
+                    console.error('Form Error:', error);
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+
